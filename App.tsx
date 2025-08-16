@@ -1,20 +1,60 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
+import HomeScreen from './src/screens/HomeScreen';
+import PortionsCalculatorScreen from './src/screens/PortionsCalculatorScreen';
+import KitchenTimerScreen from './src/screens/KitchenTimerScreen';
+
+export type RootStackParamList = {
+  Home: undefined;
+  PortionsCalculator: undefined;
+  KitchenTimer: undefined;
+};
+
+const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaProvider>
+      <NavigationContainer>
+        <Stack.Navigator
+          initialRouteName="Home"
+          screenOptions={{
+            headerStyle: {
+              backgroundColor: '#FF6B6B',
+            },
+            headerTintColor: 'white',
+            headerTitleStyle: {
+              fontWeight: 'bold',
+            },
+          }}
+        >
+          <Stack.Screen 
+            name="Home" 
+            component={HomeScreen} 
+            options={{
+              title: '🍳 Utility Cucina',
+              headerShown: false,
+            }}
+          />
+          <Stack.Screen 
+            name="PortionsCalculator" 
+            component={PortionsCalculatorScreen} 
+            options={{
+              title: '🍝 Calcola Porzioni',
+            }}
+          />
+          <Stack.Screen 
+            name="KitchenTimer" 
+            component={KitchenTimerScreen} 
+            options={{
+              title: '⏰ Timer Cucina',
+            }}
+          />
+        </Stack.Navigator>
+      </NavigationContainer>
+    </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
