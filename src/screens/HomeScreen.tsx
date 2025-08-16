@@ -55,11 +55,11 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
     },
     {
       id: 'recipes',
-      title: 'Ricette Veloci',
-      description: 'Coming soon...',
-      icon: '📖',
+      title: 'Piadine',
+      description: 'Calcola ingredienti per piadine',
+      icon: '🫓',
       color: '#96CEB4',
-      disabled: true,
+      screen: 'PiadinaCalculator',
     },
   ];
 

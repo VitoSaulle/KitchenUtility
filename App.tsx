@@ -7,12 +7,14 @@ import HomeScreen from './src/screens/HomeScreen';
 import PortionsCalculatorScreen from './src/screens/PortionsCalculatorScreen';
 import KitchenTimerScreen from './src/screens/KitchenTimerScreen';
 import PizzaDoughCalculatorScreen from './src/screens/PizzaDoughCalculatorScreen';
+import PiadinaCalculatorScreen from './src/screens/PiadinaCalculatorScreen';
 
 export type RootStackParamList = {
   Home: undefined;
   PortionsCalculator: undefined;
   KitchenTimer: undefined;
   PizzaDoughCalculator: undefined;
+  PiadinaCalculator: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -60,6 +62,13 @@ export default function App() {
             component={PizzaDoughCalculatorScreen} 
             options={{
               title: '🍕 Impasto Pizza',
+            }}
+          />
+          <Stack.Screen 
+            name="PiadinaCalculator" 
+            component={PiadinaCalculatorScreen} 
+            options={{
+              title: '🫓 Piadine',
             }}
           />
         </Stack.Navigator>
