@@ -6,11 +6,13 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import HomeScreen from './src/screens/HomeScreen';
 import PortionsCalculatorScreen from './src/screens/PortionsCalculatorScreen';
 import KitchenTimerScreen from './src/screens/KitchenTimerScreen';
+import PizzaDoughCalculatorScreen from './src/screens/PizzaDoughCalculatorScreen';
 
 export type RootStackParamList = {
   Home: undefined;
   PortionsCalculator: undefined;
   KitchenTimer: undefined;
+  PizzaDoughCalculator: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -51,6 +53,13 @@ export default function App() {
             component={KitchenTimerScreen} 
             options={{
               title: '⏰ Timer Cucina',
+            }}
+          />
+          <Stack.Screen 
+            name="PizzaDoughCalculator" 
+            component={PizzaDoughCalculatorScreen} 
+            options={{
+              title: '🍕 Impasto Pizza',
             }}
           />
         </Stack.Navigator>

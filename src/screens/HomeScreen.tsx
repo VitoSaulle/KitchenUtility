@@ -47,11 +47,11 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
     },
     {
       id: 'converter',
-      title: 'Convertitore Misure',
-      description: 'Coming soon...',
-      icon: '⚖️',
+      title: 'Impasto Pizza',
+      description: 'Calcola ingredienti per pizza in teglia',
+      icon: '🍕',
       color: '#45B7D1',
-      disabled: true,
+      screen: 'PizzaDoughCalculator',
     },
     {
       id: 'recipes',
